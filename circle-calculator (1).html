@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Circle Area Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .app {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 1.5rem;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    label {
+      font-size: 14px;
+      color: #444;
+      min-width: 70px;
+    }
+    input[type="number"] {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid #dde3f0;
+      border-radius: 10px;
+      font-size: 16px;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="number"]:focus { border-color: #4361ee; }
+    select {
+      padding: 10px 14px;
+      border: 1.5px solid #dde3f0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #444;
+      outline: none;
+      background: white;
+      cursor: pointer;
+    }
+    .circle-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1.25rem 0;
+    }
+    svg { overflow: visible; }
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .result-card {
+      background: #f7f9ff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .result-card .val {
+      font-size: 20px;
+      font-weight: 600;
+      color: #4361ee;
+    }
+    .result-card .name {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+    .formula {
+      margin-top: 1.25rem;
+      background: #f0f4ff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #5567aa;
+      text-align: center;
+    }
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 12px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <h1>বৃত্তের ক্ষেত্রফল</h1>
+  <p class="subtitle">Circle Area Calculator</p>
+
+  <div class="input-group">
+    <label>Radius (r)</label>
+    <input type="number" id="radius" value="5" min="0" step="0.1" oninput="calc()" />
+    <select id="unit" onchange="calc()">
+      <option value="cm">cm</option>
+      <option value="m">m</option>
+      <option value="mm">mm</option>
+      <option value="in">inch</option>
+    </select>
+  </div>
+
+  <div class="circle-wrap">
+    <svg id="svg" width="200" height="200" viewBox="0 0 200 200">
+      <circle id="circ" cx="100" cy="100" r="75" fill="#dde8ff" stroke="#4361ee" stroke-width="2"/>
+      <line id="rline" x1="100" y1="100" x2="175" y2="100" stroke="#4361ee" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <circle cx="100" cy="100" r="3" fill="#4361ee"/>
+      <text id="rlabel" x="138" y="92" font-size="12" fill="#4361ee" font-weight="600" text-anchor="middle" font-family="Segoe UI, sans-serif">r = 5 cm</text>
+    </svg>
+  </div>
+
+  <div class="results">
+    <div class="result-card">
+      <div class="val" id="area">78.54</div>
+      <div class="name">ক্ষেত্রফল<br><span id="a-unit">cm²</span></div>
+    </div>
+    <div class="result-card">
+      <div class="val" id="circ-val">31.42</div>
+      <div class="name">পরিধি<br><span id="c-unit">cm</span></div>
+    </div>
+    <div class="result-card">
+      <div class="val" id="diam">10.00</div>
+      <div class="name">ব্যাস<br><span id="d-unit">cm</span></div>
+    </div>
+  </div>
+
+  <div class="formula">
+    Area = π × r² &nbsp;|&nbsp; Circumference = 2 × π × r
+  </div>
+
+  <footer>Made with Claude &hearts;</footer>
+</div>
+
+<script>
+  function calc() {
+    const r = parseFloat(document.getElementById('radius').value) || 0;
+    const u = document.getElementById('unit').value;
+    document.getElementById('area').textContent = (Math.PI * r * r).toFixed(2);
+    document.getElementById('circ-val').textContent = (2 * Math.PI * r).toFixed(2);
+    document.getElementById('diam').textContent = (2 * r).toFixed(2);
+    document.getElementById('a-unit').textContent = u + '²';
+    document.getElementById('c-unit').textContent = u;
+    document.getElementById('d-unit').textContent = u;
+    document.getElementById('rlabel').textContent = 'r = ' + r + ' ' + u;
+    const svgR = Math.min(Math.max(r * 8, 10), 80);
+    document.getElementById('circ').setAttribute('r', svgR);
+    document.getElementById('rline').setAttribute('x2', 100 + svgR);
+    document.getElementById('rlabel').setAttribute('x', 100 + svgR / 2);
+  }
+  calc();
+</script>
+</body>
+</html>
